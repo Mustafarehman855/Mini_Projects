@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Sign In</title>
+  <style>
+    /* --- Global Styles and Reset --- */
+body {
+    font-family: 'Roboto', 'Noto Sans', Arial, sans-serif;
+    background-color: #0a2235; /* Very light gray background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Full viewport height */
+    margin: 0;
+    padding: 20px;
+}
+
+/* Container to manage overall page width and centering */
+.page-container{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1000px; /* Max width to keep content focused */
+    border-radius: 70px;
+}
+/* --- Sign-in Card Styles (The main white box) --- */
+.sign-in-card {
+    background-color: #faf9f9;
+    border: 1px solid #dadce0;
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 1px 3px 0 rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15); /* Subtle shadow */
+    width: 100%;
+    max-width: 900px; /* Wide card width as shown in the image */
+    padding: 48px;
+    box-sizing: border-box;
+    margin-bottom: 24px;
+}
+
+/* Content Wrapper for the Two-Column Grid */
+.content-wrapper {
+    display: grid;
+    /* Define grid for desktop: two columns of equal width with a gap */
+    grid-template-columns: 1fr 1fr;
+    gap: 120px; /* Large horizontal gap between columns */
+    align-items: start;
+}
+
+/* --- Left Section Styles (Text Content) --- */
+.left-section {
+    padding-right: 20px; /* Small buffer for spacing consistency */
+}
+
+.logo-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-top: 8px;
+    background-color: #f4f8f8;
+}
+
+.logo {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+h1 {
+    font-size: 30px;
+    font-weight: 400; /* Standard Google weight */
+    color: #202124;
+    margin-top: 0;
+    margin-bottom: 8px;
+    line-height: 1.2;
+    padding-left: 22px;
+}
+
+.account-description {
+    padding-left: 25px;
+    font-size: 11px;
+    color: #1c1d1e;
+    line-height: 1.5;
+    margin: 0;
+    max-width: 320px; /* Constrain width of description text */
+}
+
+/* --- Right Section Styles (Form and Buttons) --- */
+.right-section {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Input Field Styling */
+.input-container {
+    margin-bottom: 8px;
+    padding-top: 60px;
+    
+}
+
+input[type="email"] {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    font-size: 12px;
+    box-sizing: border-box;
+    height: 56px; /* Specific height for better visual alignment */
+    /* Transition for subtle focus effect */
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="email"]:focus {
+    outline: none;
+    border-color: #1a73e8; /* Blue border on focus */
+    box-shadow: 0 0 0 1px #1a73e8;
+}
+
+input::placeholder {
+    color: #80868b;
+}
+
+/* Forgot Link Styling */
+.forgot-link {
+    display: inline-block;
+    color: #1a73e8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 4px 8px 4px 0; /* Align link visually */
+    margin-bottom: 40px;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+/* Guest Mode Info Text and Link */
+.guest-mode-info {
+    font-size: 14px;
+    color: #5f6368;
+    line-height: 1.5;
+    margin-bottom: 56px; /* Large space before buttons */
+}
+
+.guest-mode-info a {
+    color: #1a73e8;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.guest-mode-info a:hover {
+    text-decoration: underline;
+}
+
+/* Action Buttons Container */
+.actions-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Button Base Styles */
+.actions-row button {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    min-width: 100px; /* Ensure minimum width for buttons */
+}
+
+/* Create Account Button (Text/Ghost Button) */
+.create-account-btn {
+    background-color: transparent;
+    color: #1a73e8;
+    transition: background-color 0.15s;
+    
+}
+
+.create-account-btn:hover {
+    background-color: #f1f3f4; /* Light hover background */
+}
+
+/* Next Button (Primary Button) */
+.next-btn {
+    background-color: #1a73e8;
+    color: #ffffff;
+    box-shadow: 0 1px 1px 0 rgba(66, 64, 67, 0.24), 0 1px 3px 0 rgba(66, 64, 67, 0.12);
+    transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+.next-btn:hover {
+    background-color: #175bb8;
+}
+
+/* --- Footer Styles --- */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 800px; /* Match the content width of the card's inner content */
+    color: #5f6368;
+    font-size: 12px;
+    padding: 16px 0;
+}
+
+/* Language Selector */
+.language-select {
+    border: 1px solid transparent; /* Mimic button/input styling */
+    background-color: transparent;
+    color: #5f6368;
+    font-size: 12px;
+    padding: 4px;
+    cursor: pointer;
+    outline: none;
+    /* Add a custom arrow if desired, but native is cleaner */
+}
+
+.footer-links a {
+    color: #5f6368;
+    text-decoration: none;
+    margin-left: 24px;
+    padding: 4px 0;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+
+/* --- Responsive Design (Mobile and Tablet) --- */
+@media (max-width: 768px) {
+    /* Adjust padding and margins for smaller screens */
+    .sign-in-card {
+        padding: 24px;
+        max-width: 450px; /* Narrower max-width for mobile */
+    }
+
+    /* Stack the two columns vertically on small screens */
+    .content-wrapper {
+        grid-template-columns: 1fr;
+        gap: 20px; /* Smaller gap when stacked */
+    }
+
+    .left-section {
+        padding-right: 0;
+        text-align: center; /* Center logo/title for mobile */
+    }
+
+    .google-logo {
+        text-align: center;
+        margin-bottom: 16px;
+    }
+
+    h1 {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .account-description {
+        font-size: 14px;
+        text-align: center;
+        max-width: none;
+    }
+
+    .right-section {
+        /* Revert to left alignment for form elements on mobile */
+        width: 100%;
+    }
+
+    /* Adjust button layout for better mobile usability (maybe stack them) */
+    .actions-row {
+        flex-direction: column-reverse; /* Put 'Create account' first when stacked */
+        align-items: flex-start;
+        gap: 16px;
+        margin-top: 16px;
+    }
+
+    .actions-row button {
+        width: auto;
+        min-width: 100px;
+    }
+    
+    .next-btn {
+        align-self: flex-end; /* Keep Next button on the right */
+        width: auto;
+    }
+    
+    .create-account-btn {
+        /* This button stays left-aligned or centered */
+        align-self: flex-start;
+    }
+    
+    .footer {
+        flex-direction: column;
+        max-width: 100%;
+        padding: 16px 24px;
+        align-items: center;
+    }
+    
+    .footer-links {
+        margin-top: 10px;
+    }
+    
+    .footer-links a {
+        margin: 0 10px;
+    }
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="page-container">
+    <div class="sign-in-card">
+      <div class="content-wrapper">
+        <div class="left-section">
+          <div class="logo-container">
+            <img src="https://media.wired.com/photos/5926ffe47034dc5f91bed4e8/master/pass/google-logo.jpg" alt="Google Logo" class="logo">
+          </div>
+          <h1>Sign in</h1>
+          <p class="account-description">with your Google Account. This account will be available to other Google apps in the browser.</p>
+        </div>
+        
+        <div class="right-section">
+          <div class="input-container">
+            <input type="email" id="email" placeholder="Email or phone" required>
+          </div>
+          
+          <a href="#" class="forgot-link">Forgot email?</a>
+          
+          <div class="guest-mode-info">
+            <p>Not your computer? Use Guest mode to sign in privately. <a href="#">Learn more about using Guest mode</a></p>
+          </div>
+          
+          <div class="actions-row">
+            <button class="create-account-btn">Create account</button>
+            <button class="next-btn">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <select class="language-select">
+        <option value="en-US">English (United States)</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+      </select>
+      
+      <div class="footer-links">
+        <a href="#">Help</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
